@@ -1,0 +1,81 @@
+name: 올팍 이동예보 자동 수집
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: olpark-collect
+  cancel-in-progress: false
+
+jobs:
+  # 1) 10분 간격 수집·보정·채점 (비밀값 미사용, 바뀐 site/live.json만 커밋)
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 실시간 주차·주간 예측 수집 및 채점 실행
+        run: python scripts/collect.py
+
+      - name: 바뀐 site/live.json만 커밋
+        run: |
+          if git diff --quiet site/live.json && [ -z "$(git status --porcelain site/live.json)" ]; then
+            echo "변경된 내용 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/live.json
+          git commit -m "chore: update live parking and forecast score"
+          git push
+
+  # 2) 정적 배포용 config.js 생성 단계 분리 (저장소에 커밋하지 않고 배포 아티팩트에만 포함)
+  build-pages:
+    needs: collect
+    if: ${{ vars.ENABLE_PAGES_DEPLOY == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: 브이월드 키로 배포용 site/config.js 생성 (커밋 제외)
+        env:
+          VWORLD_KEY: ${{ secrets.VWORLD_KEY }}
+        run: |
+          python -c '
+          import json, os, pathlib
+          key = os.environ.get("VWORLD_KEY", "").strip()
+          pathlib.Path("site/config.js").write_text(
+              f"window.VWORLD_KEY = {json.dumps(key)};\n",
+              encoding="utf-8",
+          )
+          '
+
+      - name: GitHub Pages 설정
+        uses: actions/configure-pages@v5
+
+      - name: 정적 사이트 아티팩트 업로드
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4

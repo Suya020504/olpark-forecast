@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올팍 이동예보 · 오늘 공연, 차 가져가도 될까요?</title>
+<meta name="description" content="한국체육산업개발 공공데이터로 올림픽공원 공연일의 차량형·지하철형 이동 예보와 공연 뒤 귀가 시간·지하철역을 안내하는 서비스">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233182F6'/%3E%3Ccircle cx='8.5' cy='16' r='3.5' fill='%23fff'/%3E%3Cpath d='M12 16h5c2 0 3-1 3.8-2.6l1.2-2.4c.6-1.1 1.5-1.6 2.8-1.6H26' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M12 16h5c2 0 3 1 3.8 2.6l1.2 2.4c.6 1.1 1.5 1.6 2.8 1.6H26' fill='none' stroke='%23BFDBFE' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F4F6;
+  --card:#FFFFFF;
+  --surface:#F9FAFB;
+  --ink:#191F28;
+  --ink-sub:#4E5968;
+  --ink-muted:#8B95A1;
+  --line:#E5E8EB;
+  --blue:#3182F6;
+  --blue-bg:#E8F3FF;
+  --blue-ink:#1B64DA;
+  --red:#F04452;
+  --red-bg:#FFEBEE;
+  --red-ink:#D92D3A;
+  --gray-bg:#F2F4F6;
+  --radius-lg:20px;
+  --radius-md:16px;
+  --radius-sm:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:15px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.num{font-variant-numeric:tabular-nums}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:40;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1380px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{width:34px;height:34px;border-radius:9px;display:block;flex-shrink:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.brand-mark svg{width:22px;height:22px;display:block}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);white-space:nowrap}
+.brand-sub{font-size:12px;color:var(--ink-muted);font-weight:500;white-space:nowrap}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{border:0;background:transparent;color:var(--ink-sub);padding:8px 13px;border-radius:999px;font-size:13.5px;font-weight:600;white-space:nowrap;transition:background .15s,color .15s}
+.tab-btn:hover{background:var(--bg);color:var(--ink)}
+.tab-btn.active{background:var(--ink);color:#FFFFFF}
+
+/* Main container */
+.wrap{max-width:1380px;margin:0 auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:16px}
+
+/* Hero answer card */
+.hero{background:var(--card);border-radius:var(--radius-lg);padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero-q{font-size:13.5px;font-weight:600;color:var(--ink-sub);margin:0 0 6px}
+.hero-a{font-size:24px;font-weight:800;letter-spacing:-0.03em;line-height:1.32;margin:0;color:var(--ink)}
+.hero-a .em-red{color:var(--red)}
+.hero-a .em-blue{color:var(--blue)}
+.hero-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--ink-sub)}
+.hero-pill-wrap{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+/* Date bar */
+.datebar{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:13px}
+.month-seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px;flex-shrink:0}
+.month-btn{border:0;background:transparent;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--ink-sub)}
+.month-btn.active{background:var(--card);color:var(--ink)}
+.date-chips{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;flex:1;min-width:0}
+.date-chips::-webkit-scrollbar{display:none}
+.dchip{border:1px solid var(--line);background:var(--card);color:var(--ink-sub);border-radius:11px;padding:5px 8.5px;font-size:12.5px;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:all .12s;flex-shrink:0}
+.dchip:hover{border-color:#CBD5E1;color:var(--ink)}
+.dchip.active{background:var(--blue);border-color:var(--blue);color:#FFFFFF}
+.dchip .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.dot-car{background:var(--red)}
+.dot-sub{background:var(--blue)}
+.dchip.active .dot{background:#FFFFFF}
+
+/* Grid layouts */
+.grid-two{display:grid;grid-template-columns:1.08fr 0.92fr;gap:16px;align-items:stretch}
+.grid-bottom{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;align-items:stretch}
+.after-split{display:grid;grid-template-columns:1.05fr 1fr;gap:18px;align-items:start}
+.after-left{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+/* Focus mode when single tab selected */
+.wrap.focus-mode .grid-two,
+.wrap.focus-mode .grid-bottom{grid-template-columns:1fr}
+.wrap.focus-mode .sec-hidden{display:none !important}
+
+/* Cards */
+.card{background:var(--card);border-radius:var(--radius-lg);padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.eyebrow{font-size:12.5px;font-weight:700;color:var(--blue);margin:0 0 4px}
+.card-title{font-size:19px;font-weight:800;letter-spacing:-0.025em;line-height:1.34;margin:0;color:var(--ink)}
+.card-sub{font-size:13.5px;color:var(--ink-sub);margin:4px 0 0;line-height:1.45}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.2}
+.b-car{background:var(--red-bg);color:var(--red-ink)}
+.b-sub{background:var(--blue-bg);color:var(--blue-ink)}
+.b-wait{background:var(--gray-bg);color:var(--ink-sub)}
+.b-venue{background:var(--gray-bg);color:var(--ink);font-weight:700}
+
+/* Show items */
+.show-list{display:flex;flex-direction:column;gap:10px;flex:1}
+.show-item{background:var(--surface);border-radius:var(--radius-md);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.show-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.show-name{font-size:15px;font-weight:700;color:var(--ink);line-height:1.38;margin:0}
+.show-time{font-size:12.5px;color:var(--ink-muted);margin:0}
+.show-guide{font-size:13.5px;font-weight:600;color:var(--ink);margin:0;line-height:1.45}
+.show-guide.is-car{color:var(--red-ink)}
+.show-guide.is-sub{color:var(--blue-ink)}
+.dot-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-muted)}
+.dot-legend span{display:inline-flex;align-items:center;gap:5px}
+
+/* Progressive disclosure */
+details.why{margin-top:2px}
+details.why summary{list-style:none;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink-sub);padding:6px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line);cursor:pointer;user-select:none}
+details.why summary::-webkit-details-marker{display:none}
+details.why summary::after{content:"▾";font-size:11px;transition:transform .15s}
+details.why[open] summary::after{transform:rotate(180deg)}
+details.why .why-body{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--ink-sub);line-height:1.58}
+
+/* Now parking section */
+.big-stat{display:flex;align-items:baseline;gap:3px;margin-top:2px}
+.big-num{font-size:44px;font-weight:800;letter-spacing:-0.04em;line-height:1.05;color:var(--blue)}
+.big-unit{font-size:18px;font-weight:700;color:var(--ink-sub)}
+.stat-explain{font-size:14px;font-weight:600;color:var(--ink);margin:4px 0 0}
+.mini-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini-box{background:var(--surface);border-radius:var(--radius-sm);padding:10px 12px}
+.mini-box .k{font-size:12px;color:var(--ink-muted);font-weight:600}
+.mini-box .v{font-size:16px;font-weight:800;color:var(--ink);margin-top:2px}
+.chart-wrap{background:var(--surface);border-radius:var(--radius-md);padding:12px 14px 8px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;color:var(--ink-sub);font-weight:600;flex-wrap:wrap}
+.legend-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-sub)}
+.lg-item{display:inline-flex;align-items:center;gap:4px}
+.lg-swatch{width:10px;height:3px;border-radius:2px;display:inline-block}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+
+/* After concert choices */
+.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.choice-btn{border:1.5px solid var(--line);background:var(--card);border-radius:var(--radius-sm);padding:10px 12px;text-align:left;transition:all .15s}
+.choice-btn .ct{display:block;font-size:14px;font-weight:800;color:var(--ink)}
+.choice-btn .cs{display:block;font-size:12px;color:var(--ink-sub);margin-top:2px}
+.choice-btn.active{border-color:var(--blue);background:var(--blue-bg)}
+.choice-btn.active .ct{color:var(--blue-ink)}
+.choice-tip{background:var(--surface);border-radius:var(--radius-sm);padding:11px 13px;font-size:13px;color:var(--ink);line-height:1.52}
+
+/* Station cards */
+.stations{display:flex;flex-direction:column;gap:9px}
+.st-card{background:var(--surface);border-radius:var(--radius-md);padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.st-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.st-name{font-size:14.5px;font-weight:800;color:var(--ink)}
+.st-meta{font-size:12px;color:var(--ink-muted);font-weight:600}
+.st-nums{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.st-big{font-size:18px;font-weight:800;color:var(--ink)}
+.st-big.hot{color:var(--red)}
+.st-big.ok{color:var(--blue)}
+.st-base{font-size:12.5px;color:var(--ink-sub)}
+.st-note{font-size:12.5px;color:var(--ink-sub);line-height:1.45;margin:0}
+
+/* Score table */
+.pub-note{display:inline-flex;align-items:center;gap:6px;background:var(--blue-bg);color:var(--blue-ink);padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;align-self:flex-start}
+table.score-tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.score-tbl th{text-align:left;font-size:12px;font-weight:700;color:var(--ink-muted);padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.score-tbl td{padding:11px 8px;border-bottom:1px solid #F2F4F6;vertical-align:middle;color:var(--ink)}
+table.score-tbl tr:last-child td{border-bottom:0}
+.td-show{font-weight:700;color:var(--ink)}
+.td-venue{display:block;font-size:11.5px;font-weight:500;color:var(--ink-muted);margin-top:2px}
+.td-muted{color:var(--ink-sub);white-space:nowrap}
+.score-mobile-list{display:none;flex-direction:column;gap:9px}
+.sm-card{background:var(--surface);border-radius:var(--radius-md);padding:13px 14px;display:flex;flex-direction:column;gap:8px}
+.sm-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.sm-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;border-top:1px solid var(--line);padding-top:8px;font-size:12.5px}
+.sm-kv{display:flex;justify-content:space-between;gap:6px}
+.sm-kv span:first-child{color:var(--ink-muted)}
+.sm-kv span:last-child{font-weight:600;color:var(--ink);text-align:right}
+
+/* Map section (proportionally scaled preview so full map + labels stay legible without altering map.html) */
+.map-link{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--blue);padding:6px 11px;border-radius:10px;background:var(--blue-bg);white-space:nowrap;flex-shrink:0}
+.map-viewport{position:relative;width:100%;aspect-ratio:16/10;border-radius:var(--radius-md);overflow:hidden;background:#0D1626}
+.map-viewport iframe{position:absolute;top:0;left:0;border:0;transform-origin:top left;display:block}
+.wrap.focus-mode .map-viewport{aspect-ratio:auto;height:660px}
+.wrap.focus-mode .map-viewport iframe{width:100% !important;height:100% !important;transform:none !important}
+
+/* Footer */
+.footer{max-width:1380px;margin:0 auto;padding:0 20px 32px;font-size:12px;color:var(--ink-muted);line-height:1.6}
+.footer-card{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+
+/* Responsive */
+@media (max-width:1080px){
+  .grid-two,.grid-bottom,.after-split{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .topbar-in{padding:10px 16px;gap:10px}
+  .brand-sub{display:none}
+  .wrap{padding:12px 14px 28px;gap:12px}
+  .hero{padding:18px 16px;border-radius:18px}
+  .hero-a{font-size:20px}
+  .card{padding:18px 16px;border-radius:18px}
+  .card-title{font-size:17.5px}
+  .big-num{font-size:38px}
+  table.score-tbl{display:none}
+  .score-mobile-list{display:flex}
+  .wrap.focus-mode .map-viewport{height:480px}
+  .footer{padding:0 16px 28px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <img class="brand-logo" src="assets/icon.png" alt="" width="34" height="34" aria-hidden="true">
+      <div>
+        <div class="brand-name" id="serviceName">올팍 이동예보</div>
+        <div class="brand-sub">올림픽공원 공연일 주차·귀가 안내</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="화면 이동">
+      <button class="tab-btn active" data-tab="all" type="button">한눈에 보기</button>
+      <button class="tab-btn" data-tab="before" type="button">공연 고르기</button>
+      <button class="tab-btn" data-tab="now" type="button">지금 주차 보기</button>
+      <button class="tab-btn" data-tab="after" type="button">끝나고 언제 나갈까요?</button>
+      <button class="tab-btn" data-tab="score" type="button">예보 채점 보기</button>
+      <button class="tab-btn" data-tab="map" type="button">공연일 지도 보기</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="appWrap">
+  <!-- Hero Answer + Date Picker -->
+  <section class="hero" id="heroCard" data-sec="before">
+    <div class="hero-top">
+      <div>
+        <p class="hero-q" id="heroQuestion">오늘 공연, 차 가져가도 될까요?</p>
+        <h1 class="hero-a" id="heroAnswer">공연 날짜를 불러오고 있어요</h1>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+      <div class="hero-pill-wrap" id="heroBadgeWrap"></div>
+    </div>
+    <div class="datebar">
+      <div class="month-seg" id="monthSeg" role="tablist" aria-label="월 선택"></div>
+      <div class="date-chips" id="dateChips" role="tablist" aria-label="공연 날짜 선택"></div>
+    </div>
+  </section>
+
+  <!-- Row 1: 2 balanced columns (가기 전 + 지금) -->
+  <div class="grid-two">
+    <!-- 1. 가기 전 -->
+    <section class="card" data-sec="before">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">가기 전</p>
+          <h2 class="card-title" id="beforeTitle">선택한 날의 공연이에요</h2>
+          <p class="card-sub">같은 공연장이어도 가수마다 차로 오는 비율이 달라요.</p>
+        </div>
+      </div>
+      <div class="show-list" id="showList"></div>
+      <div class="dot-legend">
+        <span><i class="dot dot-car" style="width:7px;height:7px;border-radius:50%;display:inline-block"></i>차량형 예보일</span>
+        <span><i class="dot dot-sub" style="width:7px;height:7px;border-radius:50%;display:inline-block"></i>지하철형 예보일</span>
+        <span>점 없음 · 첫날 실측 뒤 다음 날 공개</span>
+      </div>
+    </section>
+
+    <!-- 2. 지금 -->
+    <section class="card" data-sec="now">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">지금</p>
+          <h2 class="card-title">새벽 기준을 뺀 주차 대수예요</h2>
+        </div>
+        <span class="badge b-wait num" id="liveTimeBadge">-</span>
+      </div>
+      <div>
+        <div class="big-stat">
+          <span class="big-num num" id="nowFix">-</span>
+          <span class="big-unit">대</span>
+        </div>
+        <p class="stat-explain">새벽에도 남아 있는 숫자를 빼고 보여 드려요.</p>
+      </div>
+      <div class="mini-facts">
+        <div class="mini-box">
+          <div class="k">기관 실시간 값</div>
+          <div class="v num" id="nowRaw">-</div>
+        </div>
+        <div class="mini-box">
+          <div class="k">새벽 최솟값(빼는 값)</div>
+          <div class="v num" id="nowBase">-</div>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-head">
+          <span>오늘 새벽 기준을 뺀 주차 흐름</span>
+          <span class="num" id="nowRange">-</span>
+        </div>
+        <svg id="rtChart" class="chart" viewBox="0 0 420 148" role="img" aria-label="새벽 기준을 뺀 주차 대수 추이 그래프"></svg>
+      </div>
+      <details class="why">
+        <summary>왜 새벽 숫자를 빼고 보여 드리나요?</summary>
+        <div class="why-body" id="nowWhyBody">
+          장기 주차 등으로 새벽 3~5시에도 1,104대 안팎이 남아 있어요. 그날 새벽 최솟값을 빼고 보여 드리면 오늘 새로 들어온 차가 얼마나 되는지 한눈에 알 수 있어요.
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <!-- Row 2: 끝난 뒤 (Desktop: left exit curve + choices, right 3 station cards) -->
+  <section class="card" data-sec="after">
+    <div class="card-head">
+      <div>
+        <p class="eyebrow">끝난 뒤</p>
+        <h2 class="card-title">공연이 끝나고 40~70분 뒤에 차가 가장 많이 나가요</h2>
+      </div>
+    </div>
+    <div class="after-split">
+      <div class="after-left">
+        <div class="choice-row" role="tablist" aria-label="출차 시간 선택">
+          <button class="choice-btn" id="btnNowExit" data-choice="now" type="button">
+            <span class="ct">바로 나가기</span>
+            <span class="cs">종료 직후 0~20분</span>
+          </button>
+          <button class="choice-btn active" id="btnWaitExit" data-choice="wait" type="button">
+            <span class="ct">80분 뒤 나가기</span>
+            <span class="cs">출차량 절반 이하로 감소</span>
+          </button>
+        </div>
+        <div class="choice-tip" id="exitTip"></div>
+        <div class="chart-wrap">
+          <div class="chart-head">
+            <span>예정 종료 기준 10분당 출차 대수</span>
+            <div class="legend-row" id="exitLegend"></div>
+          </div>
+          <svg id="exitChart" class="chart" viewBox="0 0 440 162" role="img" aria-label="공연 종료 기준 출차 곡선"></svg>
+        </div>
+      </div>
+      <div class="stations" id="stationCards"></div>
+    </div>
+  </section>
+
+  <!-- Row 3: 2 columns (예보 채점 + 공연일 지도) -->
+  <div class="grid-bottom">
+    <!-- 4. 예보 채점 -->
+    <section class="card" data-sec="score">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">예보 채점</p>
+          <h2 class="card-title">공연 전에 공개하고 끝나면 스스로 채점해요</h2>
+        </div>
+      </div>
+      <div class="pub-note" id="pubNote">이 예보는 2026-12-01 공모 제출 서류에 담은 공연 전 기록이에요</div>
+      <table class="score-tbl" id="scoreTable">
+        <thead>
+          <tr>
+            <th>공연</th>
+            <th>날짜</th>
+            <th>예보</th>
+            <th>확신</th>
+            <th>결과</th>
+            <th>맞힘 여부</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="score-mobile-list" id="scoreMobileList"></div>
+      <details class="why">
+        <summary>채점 기준 보기</summary>
+        <div class="why-body" id="ruleBody"></div>
+      </details>
+    </section>
+
+    <!-- 5. 공연일 지도 -->
+    <section class="card" data-sec="map">
+      <div class="card-head">
+        <div>
+          <p class="eyebrow">공연일 지도</p>
+          <h2 class="card-title">공연장·주차구역·지하철역 위치예요</h2>
+          <p class="card-sub">KSPO DOME에서 가장 가까운 P5 주차장은 176면이에요.</p>
+        </div>
+        <a class="map-link" href="map.html" target="_blank" rel="noopener">지도 크게 보기 ↗</a>
+      </div>
+      <div class="map-viewport" id="mapViewport">
+        <iframe id="mapFrame" src="map.html" title="올림픽공원 공연일 위성지도"></iframe>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-card">
+    <div><strong>자료 출처</strong> · 한국체육산업개발 공공데이터(실시간 주차현황, 올림픽공원 입출차 정보, 주차장 혼잡도 정보, 공연·행사 일정) · 서울교통공사·서울시메트로9호선 승하차 · KOPIS · 국토교통부 브이월드 · 카카오맵 도보 길찾기</div>
+    <div>안내하는 모든 숫자는 공개 실측 자료에서 계산하며, 아직 실측이 없는 공연은 첫날 결과를 확인한 뒤 다음 날 예보를 채워 드려요.</div>
+  </div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => n == null || Number.isNaN(n) ? '-' : Math.round(n).toLocaleString('ko-KR');
+const WEEK = '일월화수목금토';
+
+function parseYMD(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  return new Date(y, m - 1, d);
+}
+function dowKr(ds) {
+  return WEEK[parseYMD(ds).getDay()];
+}
+function shortDateRange(dates) {
+  if (!dates || !dates.length) return '-';
+  const a = dates[0], b = dates[dates.length - 1];
+  if (a === b) return `${a.slice(5).replace('-', '/')}`;
+  if (a.slice(0, 7) === b.slice(0, 7)) return `${a.slice(5).replace('-', '/')}~${b.slice(8)}`;
+  return `${a.slice(5).replace('-', '/')}~${b.slice(5).replace('-', '/')}`;
+}
+function shortVenue(v) {
+  return (v || '').replace('올림픽공원 ', '').replace('(핸드볼경기장)', '').trim();
+}
+function badgeClass(type) {
+  if (type === '차량형') return 'b-car';
+  if (type === '지하철형') return 'b-sub';
+  return 'b-wait';
+}
+function badgeLabel(type) {
+  if (type === '차량형') return '차량형';
+  if (type === '지하철형') return '지하철형';
+  return '첫날 실측 뒤 공개';
+}
+
+let APP_DATA = null;
+let LIVE_DATA = null;
+let EXIT_CHOICE = 'wait';
+let ACTIVE_MONTH = '2026-12';
+let SELECTED_DATE = null;
+let BY_DAY = {};
+
+async function loadAll() {
+  const data = await fetch('data.json').then(r => r.json());
+  let live = null;
+  try {
+    const res = await fetch('live.json', { cache: 'no-cache' });
+    if (res.ok) live = await res.json();
+  } catch (_) {
+    live = null;
+  }
+  APP_DATA = data;
+  LIVE_DATA = live;
+  initApp();
+}
+
+function getForecastEntries() {
+  const baseList = (APP_DATA.예보기록 && APP_DATA.예보기록.공연) || [];
+  const liveScored = (LIVE_DATA && Array.isArray(LIVE_DATA.예보채점)) ? LIVE_DATA.예보채점 : [];
+  const byName = new Map(liveScored.map(item => [item.공연, item]));
+  return baseList.map(rec => {
+    const scored = byName.get(rec.공연);
+    if (!scored) return { ...rec, 결과: '공연 뒤 채점', 맞힘여부: '-' };
+    return {
+      ...rec,
+      일별결과: scored.일별결과 || {},
+      다음날예보: scored.다음날예보 || null,
+      결과: scored.결과 || '공연 뒤 채점',
+      맞힘여부: scored.맞힘여부 || '-'
+    };
+  });
+}
+
+function evaluateShow(show, dateStr, forecastEntries) {
+  const rec = forecastEntries.find(r =>
+    Array.isArray(r.날짜) && r.날짜.includes(dateStr) && show.장소.includes(r.장소)
+  );
+  if (rec) {
+    let type = rec.예보;
+    let reason = rec.근거;
+    let conf = rec.확신 || '-';
+    if (rec.다음날예보 && dateStr > rec.날짜[0]) {
+      type = rec.다음날예보;
+      reason = `${rec.날짜[0].slice(5).replace('-', '/')} 첫날 실측 결과를 바탕으로 다음 날 예보를 채웠어요. (${rec.근거})`;
+      conf = '첫날 실측';
+    }
+    return { type, conf, reason };
+  }
+
+  const hist = show.이력 || [];
+  const ex = hist.filter(x => x.초과 != null);
+  const fl = hist.filter(x => x.만차기록 != null);
+  if (ex.length) {
+    const avg = ex.reduce((a, b) => a + b.초과, 0) / ex.length;
+    const isCar = avg >= (APP_DATA.평일_공연없는날_최대_중앙값 || 972) * 0.5;
+    return {
+      type: isCar ? '차량형' : '지하철형',
+      conf: '높음',
+      reason: `2024-07 같은 가수 공연 ${ex.length}일 실측에서 평소보다 평균 ${avg >= 0 ? '+' : ''}${fmt(avg)}대였어요.`
+    };
+  }
+  if (fl.length) {
+    const fullCnt = fl.filter(x => x.만차기록).length;
+    const isCar = fullCnt / fl.length >= 0.5;
+    return {
+      type: isCar ? '차량형' : '지하철형',
+      conf: '보통',
+      reason: `2025년 같은 가수 공연 ${fl.length}일 중 ${fullCnt}일에 주차장 만차 기록이 있었어요.`
+    };
+  }
+
+  return {
+    type: '첫날 실측 뒤 다음 날 공개',
+    conf: '-',
+    reason: '같은 가수의 지난 올림픽공원 실측 기록이 없어요. 첫날 공연의 실제 주차 흐름을 확인한 뒤 다음 날 예보를 알려 드려요.'
+  };
+}
+
+function guideForType(type) {
+  if (type === '차량형') {
+    return { text: '지하철을 타면 가장 덜 막혀요. 차가 꼭 필요하면 끝난 뒤 80분이 지나 출차하세요.', cls: 'is-car' };
+  }
+  if (type === '지하철형') {
+    return { text: '주차장은 평소와 비슷해요. 끝난 뒤 올림픽공원역이 크게 붐비니 시간을 나눠 나가거나, 잠실·성남 방향이면 8호선 몽촌토성역을 살펴보세요.', cls: 'is-sub' };
+  }
+  return { text: '첫날 공연이 끝나면 다음 날 예보를 알려 드려요.', cls: '' };
+}
+
+function dayHeadlineType(dateStr, forecastEntries) {
+  const shows = BY_DAY[dateStr] || [];
+  const evals = shows.map(s => evaluateShow(s, dateStr, forecastEntries));
+  if (evals.some(e => e.type === '차량형')) return '차량형';
+  if (evals.some(e => e.type === '지하철형')) return '지하철형';
+  return '대기';
+}
+
+function initApp() {
+  if (APP_DATA.서비스) {
+    $('#serviceName').textContent = APP_DATA.서비스.이름;
+    $('#heroQuestion').textContent = APP_DATA.서비스.질문;
+  }
+
+  BY_DAY = {};
+  (APP_DATA.다가오는공연 || []).forEach(s => {
+    if (/우리금융|뮤즈/.test(s.장소)) return;
+    const d = parseYMD(s.시작일);
+    const e = parseYMD(s.종료일);
+    for (; d <= e; d.setDate(d.getDate() + 1)) {
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (k < '2026-12-01' || k > '2027-01-31') continue;
+      (BY_DAY[k] = BY_DAY[k] || []).push(s);
+    }
+  });
+
+  const allDates = Object.keys(BY_DAY).sort();
+  const months = [...new Set(allDates.map(d => d.slice(0, 7)))];
+  ACTIVE_MONTH = months[0] || '2026-12';
+  SELECTED_DATE = allDates[0];
+
+  renderMonthSeg(months, allDates);
+  renderDateChips(allDates);
+  selectDate(SELECTED_DATE);
+  renderNowParking();
+  renderExitSection();
+  renderScoreSection();
+  bindTabs();
+  fitMapPreview();
+  window.addEventListener('resize', fitMapPreview);
+}
+
+function fitMapPreview() {
+  const vp = $('#mapViewport');
+  const frame = $('#mapFrame');
+  if (!vp || !frame) return;
+  if ($('#appWrap').classList.contains('focus-mode')) return;
+  const targetW = 1280, targetH = 800;
+  const w = vp.clientWidth;
+  if (!w) return;
+  const scale = w / targetW;
+  frame.style.width = `${targetW}px`;
+  frame.style.height = `${targetH}px`;
+  frame.style.transform = `scale(${scale})`;
+}
+
+function renderMonthSeg(months, allDates) {
+  const box = $('#monthSeg');
+  box.innerHTML = months.map(m => {
+    const label = `${Number(m.slice(5))}월`;
+    return `<button type="button" class="month-btn${m === ACTIVE_MONTH ? ' active' : ''}" data-month="${m}">${label}</button>`;
+  }).join('');
+  box.querySelectorAll('.month-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ACTIVE_MONTH = btn.dataset.month;
+      box.querySelectorAll('.month-btn').forEach(b => b.classList.toggle('active', b === btn));
+      const inMonth = allDates.filter(d => d.startsWith(ACTIVE_MONTH));
+      renderDateChips(allDates);
+      if (inMonth.length) selectDate(inMonth[0]);
+    });
+  });
+}
+
+function renderDateChips(allDates) {
+  const forecastEntries = getForecastEntries();
+  const inMonth = allDates.filter(d => d.startsWith(ACTIVE_MONTH));
+  const box = $('#dateChips');
+  box.innerHTML = inMonth.map(d => {
+    const ht = dayHeadlineType(d, forecastEntries);
+    const dot = ht === '차량형' ? '<span class="dot dot-car" title="차량형"></span>'
+              : ht === '지하철형' ? '<span class="dot dot-sub" title="지하철형"></span>'
+              : '';
+    return `<button type="button" class="dchip num${d === SELECTED_DATE ? ' active' : ''}" data-date="${d}">${dot}${d.slice(5).replace('-', '/')}(${dowKr(d)})</button>`;
+  }).join('');
+  box.querySelectorAll('.dchip').forEach(btn => {
+    btn.addEventListener('click', () => selectDate(btn.dataset.date));
+  });
+}
+
+function selectDate(dateStr) {
+  SELECTED_DATE = dateStr;
+  $$('#dateChips .dchip').forEach(b => b.classList.toggle('active', b.dataset.date === dateStr));
+
+  const forecastEntries = getForecastEntries();
+  const shows = (BY_DAY[dateStr] || []).slice().sort((a, b) => {
+    const rank = v => v.includes('KSPO') ? 0 : v.includes('티켓링크') || v.includes('핸드볼') ? 1 : 2;
+    return rank(a.장소) - rank(b.장소);
+  });
+  const evaluated = shows.map(s => ({ show: s, info: evaluateShow(s, dateStr, forecastEntries) }));
+
+  const hasCar = evaluated.some(x => x.info.type === '차량형');
+  const hasSub = evaluated.some(x => x.info.type === '지하철형');
+
+  const dObj = parseYMD(dateStr);
+  const niceDate = `${dObj.getMonth() + 1}월 ${dObj.getDate()}일 (${dowKr(dateStr)})`;
+
+  if (hasCar) {
+    $('#heroAnswer').innerHTML = '<span class="em-red">차량형</span>이에요. 지하철을 타면 가장 덜 막혀요';
+    $('#heroBadgeWrap').innerHTML = '<span class="badge b-car">차량형 예보</span>';
+  } else if (hasSub) {
+    $('#heroAnswer').innerHTML = '<span class="em-blue">지하철형</span>이에요. 주차보다 올림픽공원역 승차가 훨씬 붐벼요';
+    $('#heroBadgeWrap').innerHTML = '<span class="badge b-sub">지하철형 예보</span>';
+  } else {
+    $('#heroAnswer').textContent = '첫날 공연이 끝나면 다음 날 예보를 알려 드려요';
+    $('#heroBadgeWrap').innerHTML = '<span class="badge b-wait">첫날 실측 뒤 공개</span>';
+  }
+
+  const venueSummary = shows.map(s => shortVenue(s.장소)).join(' · ');
+  $('#heroMeta').innerHTML = `<span><strong>${niceDate}</strong></span><span>·</span><span>공연 ${shows.length}건 (${venueSummary || '예정 공연 없음'})</span>`;
+  $('#beforeTitle').textContent = `${niceDate} 공연이에요`;
+
+  $('#showList').innerHTML = evaluated.map(({ show, info }) => {
+    const g = guideForType(info.type);
+    const confChip = info.conf && info.conf !== '-' ? `<span class="badge b-wait">확신 ${info.conf}</span>` : '';
+    const durText = show.공연시간 && show.공연시간 !== '-' ? ` · 공연시간 ${show.공연시간}` : '';
+    const cleanTime = (show.시간 || '').replace(/\s+/g, ' ').trim();
+    const shortTime = cleanTime.length > 78 ? cleanTime.slice(0, 78) + '…' : cleanTime;
+    return `
+      <article class="show-item">
+        <div class="show-top">
+          <span class="badge b-venue">${shortVenue(show.장소)}</span>
+          <span class="badge ${badgeClass(info.type)}">${badgeLabel(info.type)}</span>
+          ${confChip}
+        </div>
+        <h3 class="show-name">${show.제목}</h3>
+        <p class="show-time">${shortTime}${durText}</p>
+        <p class="show-guide ${g.cls}">${g.text}</p>
+        <details class="why">
+          <summary>왜 그렇게 봤나요?</summary>
+          <div class="why-body">${info.reason}</div>
+        </details>
+      </article>
+    `;
+  }).join('') || '<div class="show-item"><p class="show-guide">선택한 날짜에 대형 공연장 일정이 없어요.</p></div>';
+}
+
+function renderNowParking() {
+  const hasLiveSeries = LIVE_DATA && Array.isArray(LIVE_DATA.실시간수집) && LIVE_DATA.실시간수집.length > 0;
+  const series = hasLiveSeries ? LIVE_DATA.실시간수집 : (APP_DATA.실시간수집 || []);
+  if (!series.length) return;
+
+  const latest = series[series.length - 1];
+  const latestDay = latest.t.slice(0, 10);
+  const dayPoints = series.filter(p => p.t.startsWith(latestDay));
+  const usePoints = dayPoints.length >= 2 ? dayPoints : series.slice(-24);
+
+  let dawnMin = null;
+  if (hasLiveSeries && LIVE_DATA.일별집계 && LIVE_DATA.일별집계[latestDay] && LIVE_DATA.일별집계[latestDay].새벽최솟값 != null) {
+    dawnMin = LIVE_DATA.일별집계[latestDay].새벽최솟값;
+  } else {
+    const dawnPts = usePoints.filter(p => {
+      const h = Number(p.t.slice(11, 13));
+      return h >= 3 && h <= 5;
+    });
+    if (dawnPts.length) dawnMin = Math.min(...dawnPts.map(p => p.v));
+    else dawnMin = APP_DATA.바탕값_추정;
+  }
+
+  const raw = latest.v;
+  const fixed = Math.max(raw - dawnMin, 0);
+
+  $('#nowFix').textContent = fmt(fixed);
+  $('#nowRaw').textContent = `${fmt(raw)}대`;
+  $('#nowBase').textContent = `${fmt(dawnMin)}대`;
+  $('#liveTimeBadge').textContent = `${latest.t.slice(5, 16).replace('-', '/')} 기준`;
+  $('#nowWhyBody').textContent = `장기 주차 등으로 새벽 3~5시에도 ${fmt(dawnMin)}대 안팎이 남아 있어요. 그날 새벽 최솟값(${fmt(dawnMin)}대)을 빼고 보여 드리면 오늘 새로 들어온 차가 몇 대인지 한눈에 보여요.`;
+
+  const adjVals = usePoints.map(p => Math.max(p.v - dawnMin, 0));
+  const labels = usePoints.map(p => p.t.slice(11, 16));
+  $('#nowRange').textContent = `${labels[0]} ~ ${labels[labels.length - 1]}`;
+  drawRealtimeChart('#rtChart', adjVals, labels);
+}
+
+function drawRealtimeChart(sel, vals, labels) {
+  const svg = $(sel);
+  const W = 420, H = 148, L = 36, R = 14, T = 14, B = 24;
+  const maxVal = Math.max(...vals, 600);
+  const hi = Math.ceil(maxVal / 200) * 200;
+  const x = i => vals.length <= 1 ? L : L + (W - L - R) * i / (vals.length - 1);
+  const y = v => T + (H - T - B) * (1 - v / hi);
+
+  const ticks = [0, Math.round(hi / 2), hi];
+  let g = '';
+  ticks.forEach(t => {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#E5E8EB" stroke-width="1"/>`;
+    g += `<text x="${L - 6}" y="${y(t) + 3.5}" font-size="10.5" text-anchor="end" fill="#8B95A1">${t.toLocaleString('ko-KR')}</text>`;
+  });
+
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const area = `${L},${y(0).toFixed(1)} ${pts} ${x(vals.length - 1).toFixed(1)},${y(0).toFixed(1)}`;
+  g += `<polygon points="${area}" fill="#3182F6" fill-opacity="0.10"/>`;
+  g += `<polyline fill="none" stroke="#3182F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+
+  const lastIdx = vals.length - 1;
+  g += `<circle cx="${x(lastIdx)}" cy="${y(vals[lastIdx])}" r="4.5" fill="#3182F6" stroke="#FFFFFF" stroke-width="2"/>`;
+
+  const xIdxs = [0, Math.floor(lastIdx / 2), lastIdx];
+  xIdxs.forEach((idx, k) => {
+    const anchor = k === 0 ? 'start' : k === 2 ? 'end' : 'middle';
+    g += `<text x="${x(idx)}" y="${H - 6}" font-size="10.5" text-anchor="${anchor}" fill="#8B95A1">${labels[idx]}</text>`;
+  });
+  svg.innerHTML = g;
+}
+
+function renderExitSection() {
+  const btns = [$('#btnNowExit'), $('#btnWaitExit')];
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      EXIT_CHOICE = btn.dataset.choice;
+      btns.forEach(b => b.classList.toggle('active', b === btn));
+      updateExitView();
+    });
+  });
+  updateExitView();
+
+  const stData = (APP_DATA.지도 && APP_DATA.지도.역) || [];
+  const order = ['올림픽공원역 5·9호선', '몽촌토성역 8호선', '한성백제역 9호선'];
+  const sorted = order.map(name => stData.find(s => s.이름 === name)).filter(Boolean);
+  $('#stationCards').innerHTML = sorted.map(s => {
+    if (s.이름.includes('올림픽공원')) {
+      return `
+        <div class="st-card">
+          <div class="st-top">
+            <div><span class="st-name">${s.이름}</span> <span class="st-meta">· 도보 ${s.도보분}분</span></div>
+            <span class="badge b-car">평소의 약 5.5배</span>
+          </div>
+          <div class="st-nums">
+            <span class="st-big hot num">${fmt(s.공연뒤승차)}명</span>
+            <span class="st-base num">공연 뒤 1시간 승차 (평소 ${fmt(s.평소)}명)</span>
+          </div>
+          <p class="st-note">가장 가깝지만 공연이 끝나면 승차가 한꺼번에 몰려요.</p>
+        </div>
+      `;
+    }
+    if (s.이름.includes('몽촌토성')) {
+      return `
+        <div class="st-card">
+          <div class="st-top">
+            <div><span class="st-name">${s.이름}</span> <span class="st-meta">· 도보 ${s.도보분}분</span></div>
+            <span class="badge b-sub">8호선 추천</span>
+          </div>
+          <div class="st-nums">
+            <span class="st-big ok num">${fmt(s.공연뒤승차)}명</span>
+            <span class="st-base num">공연 뒤 1시간 승차 (평소 ${fmt(s.평소)}명)</span>
+          </div>
+          <p class="st-note">8호선(잠실·성남 방향)을 타실 때만 권해요. 평소와 거의 같아요.</p>
+        </div>
+      `;
+    }
+    return `
+      <div class="st-card">
+        <div class="st-top">
+          <div><span class="st-name">${s.이름}</span> <span class="st-meta">· 도보 ${s.도보분}분</span></div>
+          <span class="badge b-wait">9호선 비추천</span>
+        </div>
+        <div class="st-nums">
+          <span class="st-big num">${fmt(s.공연뒤승차)}명</span>
+          <span class="st-base num">공연 뒤 1시간 승차 (평소 ${fmt(s.평소)}명)</span>
+        </div>
+        <p class="st-note">승차 인원은 적지만 9호선 서쪽(강남·여의도) 방향 열차가 올림픽공원역을 먼저 지나 이미 붐빈 채로 와요. 9호선은 추천하지 않아요.</p>
+      </div>
+    `;
+  }).join('') + `<div style="font-size:11.5px;color:#8B95A1;padding:2px 2px 0">기준: 2024-07-20(토) SG워너비 공연 뒤 21시대 · 도보 시간은 KSPO DOME 출발 카카오맵 길찾기</div>`;
+}
+
+function updateExitView() {
+  const ec = APP_DATA.종료기준출차;
+  const xs = ec.분;
+  const idx50 = xs.indexOf(50), idx60 = xs.indexOf(60), idx80 = xs.indexOf(80);
+  const p20 = ec['2024-07-20'][idx50], a20 = ec['2024-07-20'][idx80];
+  const p21 = ec['2024-07-21'][idx60], a21 = ec['2024-07-21'][idx80];
+
+  if (EXIT_CHOICE === 'now') {
+    $('#exitTip').innerHTML = `<strong>바로 나가기</strong> · 예정 종료 직후(0~20분)에 출발하면 혼잡을 피할 수 있어요. 조금 늦어져 종료 40~70분 뒤에 몰리면 10분당 최대 <strong class="num">${fmt(p20)}대</strong>(07/20 실측)가 출구로 몰려요.`;
+  } else {
+    $('#exitTip').innerHTML = `<strong>80분 뒤 나가기</strong> · 종료 80분 뒤에는 출차량이 가장 몰릴 때의 절반 이하로 줄어요(07/20 <span class="num">${fmt(p20)}→${fmt(a20)}대</span>, 07/21 <span class="num">${fmt(p21)}→${fmt(a21)}대</span>). 공원에서 쉬었다 나가면 수월해요.`;
+  }
+
+  const sel = [
+    { key: '2024-07-20', label: '07/20 SG워너비', color: '#F04452' },
+    { key: '2024-07-21', label: '07/21 SG워너비', color: '#F59E0B' },
+    { key: '2024-07-13', label: '07/13 THE BOYZ', color: '#3182F6' },
+    { key: '2024-07-27', label: '07/27 백현', color: '#6B7684' }
+  ];
+  $('#exitLegend').innerHTML = sel.map(s => `<span class="lg-item"><i class="lg-swatch" style="background:${s.color}"></i>${s.label}</span>`).join('');
+  drawExitChart('#exitChart', xs, sel.map(s => ({ ...s, vals: ec[s.key] })));
+}
+
+function drawExitChart(sel, xs, series) {
+  const svg = $(sel);
+  const W = 440, H = 162, L = 32, R = 16, T = 16, B = 24, hi = 300;
+  const x = v => L + (W - L - R) * (v - xs[0]) / (xs[xs.length - 1] - xs[0]);
+  const y = v => T + (H - T - B) * (1 - v / hi);
+
+  let g = '';
+  g += `<rect x="${x(40).toFixed(1)}" y="${T}" width="${(x(70) - x(40)).toFixed(1)}" height="${H - T - B}" fill="#F04452" fill-opacity="0.12" rx="4"/>`;
+  g += `<text x="${x(55).toFixed(1)}" y="${T - 4}" font-size="10" font-weight="700" text-anchor="middle" fill="#D92D3A">가장 몰림 (40~70분)</text>`;
+
+  if (EXIT_CHOICE === 'now') {
+    g += `<rect x="${x(0).toFixed(1)}" y="${T}" width="${(x(20) - x(0)).toFixed(1)}" height="${H - T - B}" fill="#3182F6" fill-opacity="0.14" rx="4"/>`;
+  } else {
+    g += `<line x1="${x(80).toFixed(1)}" x2="${x(80).toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#3182F6" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+    g += `<text x="${(x(80) + 4).toFixed(1)}" y="${T + 11}" font-size="10" font-weight="700" fill="#1B64DA">80분 뒤</text>`;
+  }
+
+  [0, 100, 200, 300].forEach(v => {
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E5E8EB" stroke-width="1"/>`;
+    g += `<text x="${L - 5}" y="${y(v) + 3.5}" font-size="10" text-anchor="end" fill="#8B95A1">${v}</text>`;
+  });
+
+  g += `<line x1="${x(0).toFixed(1)}" x2="${x(0).toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#4E5968" stroke-dasharray="3 3" stroke-width="1.2"/>`;
+  g += `<text x="${(x(0) - 4).toFixed(1)}" y="${T + 11}" font-size="9.5" text-anchor="end" fill="#4E5968">종료</text>`;
+
+  series.forEach(s => {
+    const pts = s.vals.map((q, i) => `${x(xs[i]).toFixed(1)},${y(q).toFixed(1)}`).join(' ');
+    g += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${pts}"/>`;
+  });
+
+  [-30, 0, 30, 60, 90, 120, 150].forEach((v, idx, arr) => {
+    const anchor = idx === 0 ? 'start' : idx === arr.length - 1 ? 'end' : 'middle';
+    const lbl = v === 0 ? '0분' : (v > 0 ? `+${v}` : `${v}`);
+    g += `<text x="${x(v).toFixed(1)}" y="${H - 6}" font-size="10" text-anchor="${anchor}" fill="#8B95A1">${lbl}</text>`;
+  });
+
+  svg.innerHTML = g;
+}
+
+function renderScoreSection() {
+  const entries = getForecastEntries();
+  $('#pubNote').textContent = '이 예보는 2026-12-01 공모 제출 서류에 담은 공연 전 기록이에요. 자료가 모자란 날은 판정하지 않고 보류로 남겨요';
+
+  $('#scoreTable tbody').innerHTML = entries.map(rec => {
+    const resText = rec.결과 || '공연 뒤 채점';
+    const hit = rec.맞힘여부 || '-';
+    const hitHtml = hit === '맞힘' ? '<span class="badge b-sub">맞힘</span>'
+                  : hit === '빗나감' ? '<span class="badge b-car">빗나감</span>'
+                  : `<span class="td-muted">${hit}</span>`;
+    return `
+      <tr>
+        <td><span class="td-show">${rec.공연}</span><span class="td-venue">${rec.장소}</span></td>
+        <td class="td-muted num">${shortDateRange(rec.날짜)}</td>
+        <td><span class="badge ${badgeClass(rec.예보)}">${badgeLabel(rec.예보)}</span></td>
+        <td class="td-muted">${rec.확신 || '-'}</td>
+        <td class="td-muted">${resText}</td>
+        <td>${hitHtml}</td>
+      </tr>
+    `;
+  }).join('');
+
+  $('#scoreMobileList').innerHTML = entries.map(rec => {
+    const resText = rec.결과 || '공연 뒤 채점';
+    const hit = rec.맞힘여부 || '-';
+    return `
+      <div class="sm-card">
+        <div class="sm-top">
+          <div>
+            <div class="td-show">${rec.공연}</div>
+            <span class="td-venue">${rec.장소}</span>
+          </div>
+          <span class="badge ${badgeClass(rec.예보)}">${badgeLabel(rec.예보)}</span>
+        </div>
+        <div class="sm-grid">
+          <div class="sm-kv"><span>날짜</span><span class="num">${shortDateRange(rec.날짜)}</span></div>
+          <div class="sm-kv"><span>확신</span><span>${rec.확신 || '-'}</span></div>
+          <div class="sm-kv"><span>결과</span><span>${resText}</span></div>
+          <div class="sm-kv"><span>맞힘 여부</span><span>${hit}</span></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const rule = (APP_DATA.예보기록 && APP_DATA.예보기록.판정규칙) || '';
+  $('#ruleBody').innerHTML = `
+    <div>${rule}</div>
+    <div style="margin-top:8px;padding-top:8px;border-top:1px solid #E5E8EB">
+      <strong>지난 공연 검증(2024-07 KSPO DOME 연속 공연 4쌍)</strong> · 첫날 실측으로 다음 날을 맞힌 평균 오차는 <strong>184대</strong>로, 좌석 수만으로 예상한 평균 오차(495대)보다 크게 줄었어요.
+    </div>
+  `;
+}
+
+function bindTabs() {
+  const wrap = $('#appWrap');
+  $$('#tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      $$('#tabs .tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+      if (tab === 'all') {
+        wrap.classList.remove('focus-mode');
+        $$('[data-sec]').forEach(el => el.classList.remove('sec-hidden'));
+        requestAnimationFrame(fitMapPreview);
+      } else {
+        wrap.classList.add('focus-mode');
+        $$('[data-sec]').forEach(el => {
+          el.classList.toggle('sec-hidden', el.dataset.sec !== tab);
+        });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+loadAll();
+</script>
+</body>
+</html>

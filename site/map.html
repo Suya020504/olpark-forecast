@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공연일 지도</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;font-family:Pretendard,"Malgun Gothic",sans-serif;background:#0d1626}
+#map{position:absolute;inset:0}
+.panel{position:absolute;z-index:500;background:rgba(13,22,38,.88);color:#fff;border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.title{left:14px;top:14px;max-width:420px}
+.title h1{margin:0 0 4px;font-size:17px}
+.legend{left:14px;bottom:18px;max-width:420px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.lab{background:rgba(255,255,255,.95);color:#14213d;border-radius:8px;padding:4px 8px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3);border:0}
+.lab small{display:block;font-weight:500;color:#5b6573;font-size:11px}
+.lab.red{border-left:4px solid #d1495b}.lab.blue{border-left:4px solid #2e6fb7}.lab.amber{border-left:4px solid #e8a33d}
+.leaflet-tooltip.lab:before{display:none}
+.src{right:10px;bottom:6px;font-size:10px;padding:4px 8px;background:rgba(13,22,38,.7)}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="panel title"><h1>공연일 올림픽공원: 1만 5천 석 옆에 176면</h1>
+KSPO DOME에서 가장 가까운 P5 주차장은 176면이다. 공연 뒤 지하철은 올림픽공원역 한 곳에 몰리고, 걸어서 25~29분 거리의 이웃 역은 평소와 같다.</div>
+<div class="panel legend">
+<div><i style="background:#d1495b"></i>공연장(원 크기 = 좌석 수, KOPIS 등록 정원)</div>
+<div><i style="background:#e8a33d"></i>출입문별 주차구역(2025-02~2026-08 만차 기록일 수)</div>
+<div><i style="background:#2e6fb7"></i>지하철역(공연 종료 1시간 뒤 승차, 2024-07-20 SG워너비 공연일)</div>
+<div style="margin-top:4px;color:#c9d3e3">점선 = 카카오맵 도보 길찾기 시간(KSPO DOME 출발, 2026-12-01 조회)</div>
+</div>
+<div class="panel src">영상: 국토교통부 브이월드 위성영상 · 자료: 한국체육산업개발 주차장 혼잡도·주차 안내, 서울교통공사·9호선 승하차, KOPIS</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script>
+const map=L.map('map',{zoomControl:false,attributionControl:false}).setView([37.5178,127.1215],16);
+const K=window.VWORLD_KEY;
+L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${K}/Satellite/{z}/{y}/{x}.jpeg`,{maxZoom:19}).addTo(map);
+L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${K}/Hybrid/{z}/{y}/{x}.png`,{maxZoom:19,opacity:.55}).addTo(map);
+fetch('data.json').then(r=>r.json()).then(D=>{
+  const M=D.지도, dome=M.공연장[0];
+  M.공연장.forEach(v=>{
+    L.circle([v.lat,v.lon],{radius:Math.sqrt(v.좌석)*0.62,color:'#fff',weight:1.5,fillColor:'#d1495b',fillOpacity:.55}).addTo(map);
+    L.tooltip({permanent:true,direction:v.방향,className:'lab red',offset:[v.방향=='left'?-10:10,0]}).setLatLng([v.lat,v.lon]).setContent(`${v.이름} ${v.좌석.toLocaleString()}석<small>가장 가까운 주차장 ${v.가까운주차}</small>`).addTo(map);
+  });
+  M.출입문주차.forEach(g=>{
+    const tot=Object.values(g.만차일).reduce((a,b)=>a+b,0);
+    L.circleMarker([g.lat,g.lon],{radius:6+tot/6,color:'#fff',weight:1.5,fillColor:'#e8a33d',fillOpacity:.85}).addTo(map);
+    L.tooltip({permanent:true,direction:g.방향,className:'lab amber',offset:g.방향=='bottom'?[0,10]:[-10,0]}).setLatLng([g.lat,g.lon]).setContent(`${g.이름}<small>만차 기록일 ${Object.entries(g.만차일).map(([k,v])=>k+' '+v+'일').join(' · ')}</small>`).addTo(map);
+  });
+  M.역.forEach(s=>{
+    L.polyline([[dome.lat,dome.lon],[s.lat,s.lon]],{color:'#fff',weight:2,dashArray:'6 6',opacity:.85}).addTo(map);
+    L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#2e6fb7',fillOpacity:.95}).addTo(map);
+    const hot=s.공연뒤승차>s.평소*2;
+    L.tooltip({permanent:true,direction:s.방향,className:'lab blue',offset:s.방향=='right'?[12,0]:s.방향=='top'?[0,-10]:[0,10]}).setLatLng([s.lat,s.lon]).setContent(`${s.이름} · 도보 ${s.도보분}분<small>공연 뒤 1시간 승차 ${s.공연뒤승차.toLocaleString()}명 (평소 ${s.평소.toLocaleString()}명)${hot?' · 약 5.5배':' · 평소 수준'}</small>`).addTo(map);
+  });
+});
+</script>
+</body>
+</html>

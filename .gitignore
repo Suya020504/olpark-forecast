@@ -1,0 +1,14 @@
+# 비밀값·로컬 전용
+_비공개/
+site/config.js
+# 작업 중 파일
+_*.png
+_*.md
+_gemini_*.txt
+화면_*.png
+지도_*.png
+구조도.html
+site/_구조도.html
+scripts/*.bak_*
+__pycache__/
+시안/

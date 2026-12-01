@@ -52,8 +52,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: 저장소 체크아웃
+      - name: 저장소 체크아웃 (방금 수집한 live.json이 들어간 최신 main)
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: 브이월드 키로 배포용 site/config.js 생성 (커밋 제외)
         env:

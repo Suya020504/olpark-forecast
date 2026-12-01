@@ -2,7 +2,8 @@ name: 올팍 이동예보 자동 수집
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # 정각은 깃허브 예약 실행이 몰려 밀리거나 빠지므로 4분씩 비켜 둔다
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch:
 
 permissions:

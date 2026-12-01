@@ -105,12 +105,14 @@ def merge_daily_summary(
         # 새벽 10분 칸이 10개 이상 모인 날만 바탕값으로 쓴다(1~2건으로 판정하지 않음)
         dawn_min = min(dawn_vals) if len(dawn_vals) >= 10 else None
         max_raw = max(vals)
+        max_time = next(r["t"] for r in rows if r["v"] == max_raw)
         adj_max = max(0, max_raw - dawn_min) if dawn_min is not None else None
         daily[ds] = {
             "새벽최솟값": dawn_min,
             "새벽실측있음": dawn_min is not None,
             "새벽건수": len(dawn_vals),
             "최대원본값": max_raw,
+            "최대시각": max_time,
             "바로잡은최대": adj_max,
             "수집건수": len(rows),
             "마지막시각": rows[-1]["t"],
@@ -136,6 +138,18 @@ def collect_concert_dates(data: dict[str, Any]) -> set[str]:
             dates.add(cur.isoformat())
             cur += timedelta(days=1)
     return dates
+
+
+def overlapping_shows(ds: str, venue: str, data: dict[str, Any]) -> list[str]:
+    """같은 날 다른 주요 공연장의 공연 목록(주차는 공원 전체 합계라 한 공연 몫으로 나눌 수 없다)."""
+    out: list[str] = []
+    for show in data.get("다가오는공연", []):
+        place = show.get("장소", "")
+        if venue in place or any(skip in place for skip in ("우리금융", "뮤즈")):
+            continue
+        if show.get("시작일", "") <= ds <= show.get("종료일", ""):
+            out.append(f"{show.get('제목', '')} ({place})")
+    return out
 
 
 def month_weekday_baseline(
@@ -219,6 +233,23 @@ def score_forecasts(
         if len(dates) > 1 and day_results.get(dates[0], {}).get("판정") in ("차량형", "지하철형"):
             next_day_forecast = day_results[dates[0]]["판정"]
 
+        # 예보 채점과 별도로, 그날 공원 전체 관측값과 겹친 공연을 기록한다(한 공연 몫으로 돌리지 않음)
+        park_obs: dict[str, Any] = {}
+        for ds in day_results:
+            info = daily.get(ds) or {}
+            overlaps = overlapping_shows(ds, rec.get("장소", ""), data)
+            day_results[ds].setdefault("겹침공연", overlaps)
+            if info:
+                park_obs[ds] = {
+                    "새벽최솟값": info.get("새벽최솟값"),
+                    "최대원본값": info.get("최대원본값"),
+                    "최대시각": info.get("최대시각"),
+                    "새벽기준뺀최대": info.get("바로잡은최대"),
+                    "수집건수": info.get("수집건수"),
+                    "겹침공연": overlaps,
+                }
+        overlap_days = sum(1 for r in day_results.values() if r.get("겹침공연"))
+
         judged = {d: r for d, r in day_results.items() if r.get("판정") in ("차량형", "지하철형")}
         held_cnt = len(day_results) - len(judged)
         done_cnt = len(judged)
@@ -270,6 +301,10 @@ def score_forecasts(
         }
         if next_day_forecast:
             entry["다음날예보"] = next_day_forecast
+        if overlap_days:
+            entry["결과"] = f"{result_text} · 다른 공연과 겹친 날 {overlap_days}일(공원 전체 관측)"
+        if park_obs:
+            entry["공원전체관측"] = park_obs
         scored.append(entry)
 
     return scored

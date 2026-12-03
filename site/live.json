@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-02 16:03:40",
+  "갱신시각": "2026-12-03 17:55:22",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -116,6 +116,10 @@
     {
       "t": "2026-12-02 16:03:40",
       "v": 1490
+    },
+    {
+      "t": "2026-12-03 17:55:22",
+      "v": 1336
     }
   ],
   "바탕값_추정": 1104,
@@ -152,10 +156,21 @@
       "수집건수": 1,
       "마지막시각": "2026-12-02 16:03:40",
       "마지막값": 1490
+    },
+    "2026-12-03": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 0,
+      "최대원본값": 1336,
+      "최대시각": "2026-12-03 17:55:22",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-03 17:55:22",
+      "마지막값": 1336
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-02 16:03:40",
+    "조회시각": "2026-12-03 17:55:22",
     "days": [
       {
         "date": "2026-11-30",
@@ -193,14 +208,14 @@
         "dow": "수",
         "daytype": "수",
         "isHoliday": false,
-        "isToday": true,
-        "isPast": false,
+        "isToday": false,
+        "isPast": true,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 22,
         "peakPercent": 31.4,
         "congestionLevel": "원활",
-        "totalVisitor": 76391
+        "totalVisitor": 76845
       },
       {
         "date": "2026-12-03",
@@ -208,14 +223,14 @@
         "dow": "목",
         "daytype": "목",
         "isHoliday": false,
-        "isToday": false,
+        "isToday": true,
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 19,
-        "peakPercent": 40.1,
+        "peakPercent": 38,
         "congestionLevel": "보통",
-        "totalVisitor": 78663
+        "totalVisitor": 77538
       },
       {
         "date": "2026-12-04",
@@ -298,7 +313,7 @@
       "perfCount": 0,
       "idolCount": 0,
       "peakHour": 19,
-      "peakPercent": 40.1,
+      "peakPercent": 38,
       "congestionLevel": "보통"
     },
     "2026-12-04": {

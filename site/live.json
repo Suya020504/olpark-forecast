@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-06 18:55:20",
+  "갱신시각": "2026-12-07 03:33:26",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -152,6 +152,10 @@
     {
       "t": "2026-12-06 18:55:20",
       "v": 2286
+    },
+    {
+      "t": "2026-12-07 03:33:26",
+      "v": 503
     }
   ],
   "바탕값_추정": 1104,
@@ -232,34 +236,45 @@
       "수집건수": 3,
       "마지막시각": "2026-12-06 18:55:20",
       "마지막값": 2286
+    },
+    "2026-12-07": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 1,
+      "최대원본값": 503,
+      "최대시각": "2026-12-07 03:33:26",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-07 03:33:26",
+      "마지막값": 503
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-06 18:55:20",
+    "조회시각": "2026-12-07 03:33:26",
     "days": [
       {
-        "date": "2026-11-30",
-        "dateLabel": "11/30",
+        "date": "2026-12-07",
+        "dateLabel": "12/7",
         "dow": "월",
         "daytype": "월",
         "isHoliday": false,
-        "isToday": false,
-        "isPast": true,
+        "isToday": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 9,
-        "peakPercent": 46.4,
-        "congestionLevel": "보통",
-        "totalVisitor": 69234
+        "peakHour": 3,
+        "peakPercent": 75.3,
+        "congestionLevel": "혼잡",
+        "totalVisitor": 56617
       },
       {
-        "date": "2026-12-01",
-        "dateLabel": "12/1",
+        "date": "2026-12-08",
+        "dateLabel": "12/8",
         "dow": "화",
         "daytype": "화",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 19,
@@ -268,13 +283,13 @@
         "totalVisitor": 74450
       },
       {
-        "date": "2026-12-02",
-        "dateLabel": "12/2",
+        "date": "2026-12-09",
+        "dateLabel": "12/9",
         "dow": "수",
         "daytype": "수",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 22,
@@ -283,13 +298,13 @@
         "totalVisitor": 76845
       },
       {
-        "date": "2026-12-03",
-        "dateLabel": "12/3",
+        "date": "2026-12-10",
+        "dateLabel": "12/10",
         "dow": "목",
         "daytype": "목",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 19,
@@ -298,49 +313,49 @@
         "totalVisitor": 78663
       },
       {
-        "date": "2026-12-04",
-        "dateLabel": "12/4",
+        "date": "2026-12-11",
+        "dateLabel": "12/11",
         "dow": "금",
         "daytype": "금",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 1,
         "idolCount": 0,
         "peakHour": 22,
-        "peakPercent": 99.5,
+        "peakPercent": 90.1,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 101498
+        "totalVisitor": 86293
       },
       {
-        "date": "2026-12-05",
-        "dateLabel": "12/5",
+        "date": "2026-12-12",
+        "dateLabel": "12/12",
         "dow": "토",
         "daytype": "토",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 2,
         "idolCount": 0,
-        "peakHour": 18,
-        "peakPercent": 95.1,
+        "peakHour": 20,
+        "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 167606
+        "totalVisitor": 189994
       },
       {
-        "date": "2026-12-06",
-        "dateLabel": "12/6",
+        "date": "2026-12-13",
+        "dateLabel": "12/13",
         "dow": "일",
         "daytype": "일",
         "isHoliday": false,
-        "isToday": true,
+        "isToday": false,
         "isPast": false,
         "perfCount": 2,
         "idolCount": 0,
         "peakHour": 19,
-        "peakPercent": 96.6,
+        "peakPercent": 99.4,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 145153
+        "totalVisitor": 191373
       }
     ]
   },
@@ -407,6 +422,69 @@
       "peakHour": 19,
       "peakPercent": 96.6,
       "congestionLevel": "매우혼잡"
+    },
+    "2026-12-07": {
+      "dow": "월",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 3,
+      "peakPercent": 75.3,
+      "congestionLevel": "혼잡"
+    },
+    "2026-12-08": {
+      "dow": "화",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 19,
+      "peakPercent": 34.1,
+      "congestionLevel": "보통"
+    },
+    "2026-12-09": {
+      "dow": "수",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 22,
+      "peakPercent": 31.4,
+      "congestionLevel": "원활"
+    },
+    "2026-12-10": {
+      "dow": "목",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 19,
+      "peakPercent": 40.1,
+      "congestionLevel": "보통"
+    },
+    "2026-12-11": {
+      "dow": "금",
+      "isHoliday": false,
+      "perfCount": 1,
+      "idolCount": 0,
+      "peakHour": 22,
+      "peakPercent": 90.1,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-12": {
+      "dow": "토",
+      "isHoliday": false,
+      "perfCount": 2,
+      "idolCount": 0,
+      "peakHour": 20,
+      "peakPercent": 100,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-13": {
+      "dow": "일",
+      "isHoliday": false,
+      "perfCount": 2,
+      "idolCount": 0,
+      "peakHour": 19,
+      "peakPercent": 99.4,
+      "congestionLevel": "매우혼잡"
     }
   },
   "예보채점": [
@@ -433,9 +511,16 @@
           "겹침공연": [
             "2026 비 (RAIN) CONCERT [THE SMOKE] (올림픽홀)"
           ]
+        },
+        "2026-12-06": {
+          "판정": "보류",
+          "보류이유": "새벽 바탕값 부족",
+          "겹침공연": [
+            "2026 비 (RAIN) CONCERT [THE SMOKE] (올림픽홀)"
+          ]
         }
       },
-      "결과": "채점 보류 (2일) · 다른 공연과 겹친 날 1일(공원 전체 관측)",
+      "결과": "채점 보류 (3일) · 다른 공연과 겹친 날 2일(공원 전체 관측)",
       "맞힘여부": "보류",
       "공원전체관측": {
         "2026-12-04": {
@@ -452,6 +537,16 @@
           "최대시각": "2026-12-05 12:49:55",
           "새벽기준뺀최대": null,
           "수집건수": 4,
+          "겹침공연": [
+            "2026 비 (RAIN) CONCERT [THE SMOKE] (올림픽홀)"
+          ]
+        },
+        "2026-12-06": {
+          "새벽최솟값": null,
+          "최대원본값": 2286,
+          "최대시각": "2026-12-06 18:55:20",
+          "새벽기준뺀최대": null,
+          "수집건수": 3,
           "겹침공연": [
             "2026 비 (RAIN) CONCERT [THE SMOKE] (올림픽홀)"
           ]

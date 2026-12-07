@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-07 09:34:39",
+  "갱신시각": "2026-12-07 17:54:36",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -160,6 +160,10 @@
     {
       "t": "2026-12-07 09:34:39",
       "v": 1727
+    },
+    {
+      "t": "2026-12-07 17:54:36",
+      "v": 1291
     }
   ],
   "바탕값_추정": 1104,
@@ -248,13 +252,13 @@
       "최대원본값": 1727,
       "최대시각": "2026-12-07 09:34:39",
       "바로잡은최대": null,
-      "수집건수": 2,
-      "마지막시각": "2026-12-07 09:34:39",
-      "마지막값": 1727
+      "수집건수": 3,
+      "마지막시각": "2026-12-07 17:54:36",
+      "마지막값": 1291
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-07 09:34:39",
+    "조회시각": "2026-12-07 17:54:36",
     "days": [
       {
         "date": "2026-12-07",
@@ -266,10 +270,10 @@
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 9,
-        "peakPercent": 37.6,
-        "congestionLevel": "보통",
-        "totalVisitor": 55639
+        "peakHour": 17,
+        "peakPercent": 92.4,
+        "congestionLevel": "매우혼잡",
+        "totalVisitor": 17803
       },
       {
         "date": "2026-12-08",
@@ -281,10 +285,10 @@
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 34.1,
+        "peakHour": 2,
+        "peakPercent": 66,
         "congestionLevel": "보통",
-        "totalVisitor": 74450
+        "totalVisitor": 19735
       },
       {
         "date": "2026-12-09",
@@ -296,10 +300,10 @@
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 22,
-        "peakPercent": 31.4,
-        "congestionLevel": "원활",
-        "totalVisitor": 76845
+        "peakHour": 2,
+        "peakPercent": 69,
+        "congestionLevel": "혼잡",
+        "totalVisitor": 19409
       },
       {
         "date": "2026-12-10",
@@ -311,10 +315,10 @@
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 40.1,
+        "peakHour": 22,
+        "peakPercent": 55.9,
         "congestionLevel": "보통",
-        "totalVisitor": 78663
+        "totalVisitor": 19739
       },
       {
         "date": "2026-12-11",
@@ -326,10 +330,10 @@
         "isPast": false,
         "perfCount": 1,
         "idolCount": 0,
-        "peakHour": 22,
-        "peakPercent": 90.1,
+        "peakHour": 20,
+        "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 86293
+        "totalVisitor": 30572
       },
       {
         "date": "2026-12-12",
@@ -341,10 +345,10 @@
         "isPast": false,
         "perfCount": 2,
         "idolCount": 0,
-        "peakHour": 20,
+        "peakHour": 17,
         "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 189994
+        "totalVisitor": 107489
       },
       {
         "date": "2026-12-13",
@@ -356,10 +360,10 @@
         "isPast": false,
         "perfCount": 2,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 99.4,
+        "peakHour": 16,
+        "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 191373
+        "totalVisitor": 106782
       }
     ]
   },
@@ -432,17 +436,17 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 9,
-      "peakPercent": 37.6,
-      "congestionLevel": "보통"
+      "peakHour": 17,
+      "peakPercent": 92.4,
+      "congestionLevel": "매우혼잡"
     },
     "2026-12-08": {
       "dow": "화",
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 34.1,
+      "peakHour": 2,
+      "peakPercent": 66,
       "congestionLevel": "보통"
     },
     "2026-12-09": {
@@ -450,17 +454,17 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 22,
-      "peakPercent": 31.4,
-      "congestionLevel": "원활"
+      "peakHour": 2,
+      "peakPercent": 69,
+      "congestionLevel": "혼잡"
     },
     "2026-12-10": {
       "dow": "목",
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 40.1,
+      "peakHour": 22,
+      "peakPercent": 55.9,
       "congestionLevel": "보통"
     },
     "2026-12-11": {
@@ -468,8 +472,8 @@
       "isHoliday": false,
       "perfCount": 1,
       "idolCount": 0,
-      "peakHour": 22,
-      "peakPercent": 90.1,
+      "peakHour": 20,
+      "peakPercent": 100,
       "congestionLevel": "매우혼잡"
     },
     "2026-12-12": {
@@ -477,7 +481,7 @@
       "isHoliday": false,
       "perfCount": 2,
       "idolCount": 0,
-      "peakHour": 20,
+      "peakHour": 17,
       "peakPercent": 100,
       "congestionLevel": "매우혼잡"
     },
@@ -486,8 +490,8 @@
       "isHoliday": false,
       "perfCount": 2,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 99.4,
+      "peakHour": 16,
+      "peakPercent": 100,
       "congestionLevel": "매우혼잡"
     }
   },

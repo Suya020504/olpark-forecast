@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-09 13:21:08",
+  "갱신시각": "2026-12-10 03:02:27",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -180,6 +180,10 @@
     {
       "t": "2026-12-09 13:21:08",
       "v": 1610
+    },
+    {
+      "t": "2026-12-10 03:02:27",
+      "v": 549
     }
   ],
   "바탕값_추정": 1104,
@@ -293,10 +297,21 @@
       "수집건수": 2,
       "마지막시각": "2026-12-09 13:21:08",
       "마지막값": 1610
+    },
+    "2026-12-10": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 1,
+      "최대원본값": 549,
+      "최대시각": "2026-12-10 03:02:27",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-10 03:02:27",
+      "마지막값": 549
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-09 13:21:08",
+    "조회시각": "2026-12-10 03:02:27",
     "days": [
       {
         "date": "2026-12-07",
@@ -334,14 +349,14 @@
         "dow": "수",
         "daytype": "수",
         "isHoliday": false,
-        "isToday": true,
-        "isPast": false,
+        "isToday": false,
+        "isPast": true,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 13,
-        "peakPercent": 91.5,
-        "congestionLevel": "매우혼잡",
-        "totalVisitor": 17709
+        "peakHour": 2,
+        "peakPercent": 69,
+        "congestionLevel": "혼잡",
+        "totalVisitor": 19409
       },
       {
         "date": "2026-12-10",
@@ -349,14 +364,14 @@
         "dow": "목",
         "daytype": "목",
         "isHoliday": false,
-        "isToday": false,
+        "isToday": true,
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 22,
-        "peakPercent": 55.9,
-        "congestionLevel": "보통",
-        "totalVisitor": 19739
+        "peakHour": 3,
+        "peakPercent": 87.3,
+        "congestionLevel": "혼잡",
+        "totalVisitor": 16029
       },
       {
         "date": "2026-12-11",
@@ -492,18 +507,18 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 13,
-      "peakPercent": 91.5,
-      "congestionLevel": "매우혼잡"
+      "peakHour": 2,
+      "peakPercent": 69,
+      "congestionLevel": "혼잡"
     },
     "2026-12-10": {
       "dow": "목",
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 22,
-      "peakPercent": 55.9,
-      "congestionLevel": "보통"
+      "peakHour": 3,
+      "peakPercent": 87.3,
+      "congestionLevel": "혼잡"
     },
     "2026-12-11": {
       "dow": "금",

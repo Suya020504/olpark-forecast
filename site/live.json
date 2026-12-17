@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-17 19:18:45",
+  "갱신시각": "2026-12-18 01:40:39",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -240,6 +240,10 @@
     {
       "t": "2026-12-17 19:18:45",
       "v": 1388
+    },
+    {
+      "t": "2026-12-18 01:40:39",
+      "v": 548
     }
   ],
   "바탕값_추정": 1104,
@@ -441,10 +445,21 @@
       "수집건수": 4,
       "마지막시각": "2026-12-17 19:18:45",
       "마지막값": 1388
+    },
+    "2026-12-18": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 0,
+      "최대원본값": 548,
+      "최대시각": "2026-12-18 01:40:39",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-18 01:40:39",
+      "마지막값": 548
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-17 19:18:45",
+    "조회시각": "2026-12-18 01:40:39",
     "days": [
       {
         "date": "2026-12-14",
@@ -497,14 +512,14 @@
         "dow": "목",
         "daytype": "목",
         "isHoliday": false,
-        "isToday": true,
-        "isPast": false,
+        "isToday": false,
+        "isPast": true,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 94.5,
-        "congestionLevel": "매우혼잡",
-        "totalVisitor": 22130
+        "peakHour": 22,
+        "peakPercent": 55.9,
+        "congestionLevel": "보통",
+        "totalVisitor": 19739
       },
       {
         "date": "2026-12-18",
@@ -512,14 +527,14 @@
         "dow": "금",
         "daytype": "금",
         "isHoliday": false,
-        "isToday": false,
+        "isToday": true,
         "isPast": false,
         "perfCount": 3,
         "idolCount": 0,
         "peakHour": 18,
         "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 77563
+        "totalVisitor": 77641
       },
       {
         "date": "2026-12-19",
@@ -712,9 +727,9 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 94.5,
-      "congestionLevel": "매우혼잡"
+      "peakHour": 22,
+      "peakPercent": 55.9,
+      "congestionLevel": "보통"
     },
     "2026-12-18": {
       "dow": "금",

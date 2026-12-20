@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-20 19:27:43",
+  "갱신시각": "2026-12-21 00:45:29",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -304,6 +304,10 @@
     {
       "t": "2026-12-20 19:27:43",
       "v": 2574
+    },
+    {
+      "t": "2026-12-21 00:45:29",
+      "v": 548
     }
   ],
   "바탕값_추정": 1104,
@@ -538,34 +542,45 @@
       "수집건수": 5,
       "마지막시각": "2026-12-20 19:27:43",
       "마지막값": 2574
+    },
+    "2026-12-21": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 0,
+      "최대원본값": 548,
+      "최대시각": "2026-12-21 00:45:29",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-21 00:45:29",
+      "마지막값": 548
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-20 19:27:43",
+    "조회시각": "2026-12-21 00:45:29",
     "days": [
       {
-        "date": "2026-12-14",
-        "dateLabel": "12/14",
+        "date": "2026-12-21",
+        "dateLabel": "12/21",
         "dow": "월",
         "daytype": "월",
         "isHoliday": false,
-        "isToday": false,
-        "isPast": true,
+        "isToday": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 2,
-        "peakPercent": 58.7,
-        "congestionLevel": "보통",
-        "totalVisitor": 19473
+        "peakHour": 0,
+        "peakPercent": 91,
+        "congestionLevel": "매우혼잡",
+        "totalVisitor": 17640
       },
       {
-        "date": "2026-12-15",
-        "dateLabel": "12/15",
+        "date": "2026-12-22",
+        "dateLabel": "12/22",
         "dow": "화",
         "daytype": "화",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 2,
@@ -574,13 +589,13 @@
         "totalVisitor": 19735
       },
       {
-        "date": "2026-12-16",
-        "dateLabel": "12/16",
+        "date": "2026-12-23",
+        "dateLabel": "12/23",
         "dow": "수",
         "daytype": "수",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
         "peakHour": 2,
@@ -589,64 +604,64 @@
         "totalVisitor": 19409
       },
       {
-        "date": "2026-12-17",
-        "dateLabel": "12/17",
+        "date": "2026-12-24",
+        "dateLabel": "12/24",
         "dow": "목",
         "daytype": "목",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
-        "perfCount": 0,
-        "idolCount": 0,
-        "peakHour": 22,
-        "peakPercent": 55.9,
-        "congestionLevel": "보통",
-        "totalVisitor": 19739
-      },
-      {
-        "date": "2026-12-18",
-        "dateLabel": "12/18",
-        "dow": "금",
-        "daytype": "금",
-        "isHoliday": false,
-        "isToday": false,
-        "isPast": true,
-        "perfCount": 3,
-        "idolCount": 0,
+        "isPast": false,
+        "perfCount": 2,
+        "idolCount": 1,
         "peakHour": 18,
         "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 77563
+        "totalVisitor": 43250
       },
       {
-        "date": "2026-12-19",
-        "dateLabel": "12/19",
+        "date": "2026-12-25",
+        "dateLabel": "12/25",
+        "dow": "금",
+        "daytype": "공휴일",
+        "isHoliday": true,
+        "isToday": false,
+        "isPast": false,
+        "perfCount": 3,
+        "idolCount": 1,
+        "peakHour": 17,
+        "peakPercent": 100,
+        "congestionLevel": "매우혼잡",
+        "totalVisitor": 85000
+      },
+      {
+        "date": "2026-12-26",
+        "dateLabel": "12/26",
         "dow": "토",
         "daytype": "토",
         "isHoliday": false,
         "isToday": false,
-        "isPast": true,
+        "isPast": false,
         "perfCount": 3,
-        "idolCount": 0,
+        "idolCount": 1,
         "peakHour": 17,
         "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 126692
+        "totalVisitor": 91791
       },
       {
-        "date": "2026-12-20",
-        "dateLabel": "12/20",
+        "date": "2026-12-27",
+        "dateLabel": "12/27",
         "dow": "일",
         "daytype": "일",
         "isHoliday": false,
-        "isToday": true,
+        "isToday": false,
         "isPast": false,
-        "perfCount": 3,
-        "idolCount": 0,
-        "peakHour": 20,
+        "perfCount": 2,
+        "idolCount": 1,
+        "peakHour": 16,
         "peakPercent": 100,
         "congestionLevel": "매우혼잡",
-        "totalVisitor": 50455
+        "totalVisitor": 79723
       }
     ]
   },
@@ -839,6 +854,69 @@
       "peakHour": 20,
       "peakPercent": 100,
       "congestionLevel": "매우혼잡"
+    },
+    "2026-12-21": {
+      "dow": "월",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 0,
+      "peakPercent": 91,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-22": {
+      "dow": "화",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 2,
+      "peakPercent": 66,
+      "congestionLevel": "보통"
+    },
+    "2026-12-23": {
+      "dow": "수",
+      "isHoliday": false,
+      "perfCount": 0,
+      "idolCount": 0,
+      "peakHour": 2,
+      "peakPercent": 69,
+      "congestionLevel": "혼잡"
+    },
+    "2026-12-24": {
+      "dow": "목",
+      "isHoliday": false,
+      "perfCount": 2,
+      "idolCount": 1,
+      "peakHour": 18,
+      "peakPercent": 100,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-25": {
+      "dow": "금",
+      "isHoliday": true,
+      "perfCount": 3,
+      "idolCount": 1,
+      "peakHour": 17,
+      "peakPercent": 100,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-26": {
+      "dow": "토",
+      "isHoliday": false,
+      "perfCount": 3,
+      "idolCount": 1,
+      "peakHour": 17,
+      "peakPercent": 100,
+      "congestionLevel": "매우혼잡"
+    },
+    "2026-12-27": {
+      "dow": "일",
+      "isHoliday": false,
+      "perfCount": 2,
+      "idolCount": 1,
+      "peakHour": 16,
+      "peakPercent": 100,
+      "congestionLevel": "매우혼잡"
     }
   },
   "예보채점": [
@@ -989,9 +1067,17 @@
             "2026 XIA Musical Concert with Orchestra Vol.9 (티켓링크 라이브 아레나)",
             "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울 (올림픽홀)"
           ]
+        },
+        "2026-12-20": {
+          "판정": "보류",
+          "보류이유": "새벽 바탕값 부족",
+          "겹침공연": [
+            "2026 XIA Musical Concert with Orchestra Vol.9 (티켓링크 라이브 아레나)",
+            "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울 (올림픽홀)"
+          ]
         }
       },
-      "결과": "채점 보류 (2일) · 다른 공연과 겹친 날 2일(공원 전체 관측)",
+      "결과": "채점 보류 (3일) · 다른 공연과 겹친 날 3일(공원 전체 관측)",
       "맞힘여부": "보류",
       "공원전체관측": {
         "2026-12-18": {
@@ -1011,6 +1097,17 @@
           "최대시각": "2026-12-19 17:40:53",
           "새벽기준뺀최대": null,
           "수집건수": 6,
+          "겹침공연": [
+            "2026 XIA Musical Concert with Orchestra Vol.9 (티켓링크 라이브 아레나)",
+            "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울 (올림픽홀)"
+          ]
+        },
+        "2026-12-20": {
+          "새벽최솟값": null,
+          "최대원본값": 2574,
+          "최대시각": "2026-12-20 19:27:43",
+          "새벽기준뺀최대": null,
+          "수집건수": 5,
           "겹침공연": [
             "2026 XIA Musical Concert with Orchestra Vol.9 (티켓링크 라이브 아레나)",
             "자우림 단독 콘서트 ［ MIDNIGHT EXPRESS 2026-2027 ］ - 서울 (올림픽홀)"

@@ -1,5 +1,5 @@
 {
-  "갱신시각": "2026-12-28 19:07:50",
+  "갱신시각": "2026-12-29 05:46:35",
   "실시간수집": [
     {
       "t": "2026-11-30 05:05:23",
@@ -444,6 +444,10 @@
     {
       "t": "2026-12-28 19:07:50",
       "v": 1107
+    },
+    {
+      "t": "2026-12-29 05:46:35",
+      "v": 721
     }
   ],
   "바탕값_추정": 1104,
@@ -766,10 +770,21 @@
       "수집건수": 4,
       "마지막시각": "2026-12-28 19:07:50",
       "마지막값": 1107
+    },
+    "2026-12-29": {
+      "새벽최솟값": null,
+      "새벽실측있음": false,
+      "새벽건수": 1,
+      "최대원본값": 721,
+      "최대시각": "2026-12-29 05:46:35",
+      "바로잡은최대": null,
+      "수집건수": 1,
+      "마지막시각": "2026-12-29 05:46:35",
+      "마지막값": 721
     }
   },
   "주간예측": {
-    "조회시각": "2026-12-28 19:07:50",
+    "조회시각": "2026-12-29 05:46:35",
     "days": [
       {
         "date": "2026-12-28",
@@ -777,14 +792,14 @@
         "dow": "월",
         "daytype": "월",
         "isHoliday": false,
-        "isToday": true,
-        "isPast": false,
+        "isToday": false,
+        "isPast": true,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 46.9,
+        "peakHour": 9,
+        "peakPercent": 46.4,
         "congestionLevel": "보통",
-        "totalVisitor": 63603
+        "totalVisitor": 69234
       },
       {
         "date": "2026-12-29",
@@ -792,14 +807,14 @@
         "dow": "화",
         "daytype": "화",
         "isHoliday": false,
-        "isToday": false,
+        "isToday": true,
         "isPast": false,
         "perfCount": 0,
         "idolCount": 0,
-        "peakHour": 19,
-        "peakPercent": 34.1,
+        "peakHour": 5,
+        "peakPercent": 40.1,
         "congestionLevel": "보통",
-        "totalVisitor": 74450
+        "totalVisitor": 67715
       },
       {
         "date": "2026-12-30",
@@ -1136,8 +1151,8 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 46.9,
+      "peakHour": 9,
+      "peakPercent": 46.4,
       "congestionLevel": "보통"
     },
     "2026-12-29": {
@@ -1145,8 +1160,8 @@
       "isHoliday": false,
       "perfCount": 0,
       "idolCount": 0,
-      "peakHour": 19,
-      "peakPercent": 34.1,
+      "peakHour": 5,
+      "peakPercent": 40.1,
       "congestionLevel": "보통"
     },
     "2026-12-30": {
